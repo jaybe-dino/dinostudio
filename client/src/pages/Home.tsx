@@ -2,6 +2,8 @@ import { lazy, Suspense, useEffect } from "react";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
 import StarCanvas from "@/components/StarCanvas";
+import ExportVoucherSection from "@/components/ExportVoucherSection";
+import ExportVoucherPopup from "@/components/ExportVoucherPopup";
 
 // 초기 뷰포트 밖 컴포넌트들은 lazy load → 초기 번들 크기 감소
 const AboutSection = lazy(() => import("@/components/AboutSection"));
@@ -60,6 +62,9 @@ export default function Home() {
       <Navbar />
       <HeroSection />
 
+      {/* 수출바우처 상시 섹션 — hero 실적 지표 아래, ABOUT 위 */}
+      <ExportVoucherSection />
+
       <Suspense fallback={<SectionSkeleton />}>
         <AboutSection />
       </Suspense>
@@ -99,6 +104,9 @@ export default function Home() {
       <Suspense fallback={<SectionSkeleton />}>
         <Footer />
       </Suspense>
+
+      {/* 12월(KST) 진입 팝업 — 기간 밖이거나 오늘 하루 보지 않기면 렌더만 되고 열리지 않는다 */}
+      <ExportVoucherPopup />
     </div>
   );
 }

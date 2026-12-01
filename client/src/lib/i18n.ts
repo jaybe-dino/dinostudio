@@ -10,10 +10,97 @@ export const translations = {
     news: { ko: "뉴스", en: "News" },
     solutions: { ko: "솔루션", en: "Solutions" },
     tiktok: { ko: "TikTok Shop", en: "TikTok Shop" },
+    voucher: { ko: "수출바우처", en: "Export Voucher" },
     partners: { ko: "파트너", en: "Partners" },
     channels: { ko: "채널", en: "Channels" },
     contact: { ko: "문의", en: "Contact" },
     cta: { ko: "파트너십 문의", en: "Partnership Inquiry" },
+  },
+
+  // ── Export Voucher (수출바우처) ─────────────────────────────────
+  // 12월(KST) 캠페인 문구와 1월 이후 상시 문구. 기간 판정은 lib/voucherCampaign.ts
+  voucher: {
+    bannerDecember: {
+      ko: "12월 사용 가능한 수출바우처, 틱톡샵 해외 진출에 활용하세요.",
+      en: "Use your remaining Export Voucher this December for TikTok Shop global expansion.",
+    },
+    bannerEvergreen: {
+      ko: "디노스튜디오, 수출바우처 홍보/광고(일반) 수행기관 — 틱톡샵 해외 진출 상담",
+      en: "Dinostudio, registered Export Voucher provider (PR/Advertising) — TikTok Shop expansion consulting",
+    },
+    bannerCta: { ko: "활용 상담하기", en: "Get a consultation" },
+    badge: {
+      ko: "수출바우처 홍보/광고(일반) 수행기관",
+      en: "Export Voucher Provider · PR/Advertising (General)",
+    },
+    titleDecember1: { ko: "남은 수출바우처,", en: "Remaining Export Voucher?" },
+    titleDecember2: {
+      ko: "틱톡샵 해외 진출에 쓰세요.",
+      en: "Put it into TikTok Shop expansion.",
+    },
+    titleEvergreen1: { ko: "수출바우처로", en: "Start your TikTok Shop" },
+    titleEvergreen2: {
+      ko: "틱톡샵 해외 진출을 시작하세요.",
+      en: "global expansion with Export Voucher.",
+    },
+    desc1: {
+      ko: "입점을 준비하는 브랜드부터 이미 운영 중인 브랜드까지.",
+      en: "From brands preparing to launch to brands already selling.",
+    },
+    desc2: {
+      ko: "보유 예산과 목표 국가에 맞춘 실행안을 제안합니다.",
+      en: "We propose an action plan fitted to your budget and target countries.",
+    },
+    s1Title: { ko: "틱톡샵 온보딩", en: "TikTok Shop Onboarding" },
+    s1Line1: { ko: "입점 신청과 서류 준비", en: "Application & document prep" },
+    s1Line2: { ko: "심사 보완 · 초기 세팅", en: "Review follow-up · Initial setup" },
+    s2Title: { ko: "틱톡샵 운영대행", en: "TikTok Shop Operations" },
+    s2Line1: { ko: "콘텐츠 운영계획 수립", en: "Content operation planning" },
+    s2Line2: { ko: "마케팅 실행 · 관리", en: "Marketing execution · Management" },
+    s3Title: { ko: "현지 크리에이터 마케팅", en: "Local Creator Marketing" },
+    s3Line1: { ko: "크리에이터 섭외", en: "Creator sourcing" },
+    s3Line2: { ko: "콘텐츠 검수 · 게시 관리", en: "Content review · Posting management" },
+    reportNote: {
+      ko: "결과보고에 필요한 수행 내역과 증빙자료도 함께 정리합니다.",
+      en: "We also organize the work records and evidence needed for your result report.",
+    },
+    cta: { ko: "수출바우처 활용 상담하기", en: "Consult on using your Export Voucher" },
+    ctaHint: {
+      ko: "사업명 · 잔여 예산 · 사용기한을 알려주세요.",
+      en: "Tell us the program name, remaining budget and deadline.",
+    },
+    disclaimer: {
+      ko: "※ 적용 범위와 일정은 등록 서비스 및 해당 사업 기준에 따라 확인합니다. 부가세·지원 제외 비용 별도.",
+      en: "※ Eligible scope and schedule are confirmed against our registered services and each program's rules. VAT and non-eligible costs are separate.",
+    },
+    popupBadge: {
+      ko: "12월 사용 가능한 바우처 보유기업 상담",
+      en: "For companies with a voucher usable in December",
+    },
+    popupTitle1: { ko: "아직 남은", en: "Still have" },
+    popupTitle2: { ko: "수출바우처,", en: "Export Voucher left?" },
+    popupTitle3: { ko: "틱톡샵에 쓰세요.", en: "Use it on TikTok Shop." },
+    popupDesc1: { ko: "온보딩부터 운영대행,", en: "From onboarding to operations," },
+    popupDesc2: {
+      ko: "현지 크리에이터 마케팅까지.",
+      en: "all the way to local creator marketing.",
+    },
+    popupSub: {
+      ko: "보유 예산과 목표 국가에 맞춰 진행 가능한 실행안을 제안합니다.",
+      en: "We propose a feasible plan fitted to your budget and target countries.",
+    },
+    popupCta: { ko: "내 바우처 활용 상담하기", en: "Consult on my voucher" },
+    popupFoot1: {
+      ko: "사업명 · 잔여 예산 · 사용기한을 알려주세요.",
+      en: "Tell us the program name, remaining budget and deadline.",
+    },
+    popupFoot2: {
+      ko: "적용 범위와 진행 일정 확인 후 안내드립니다.",
+      en: "We'll get back to you after checking scope and schedule.",
+    },
+    popupHideToday: { ko: "오늘 하루 보지 않기", en: "Don't show again today" },
+    popupClose: { ko: "닫기", en: "Close" },
+    popupCloseAria: { ko: "팝업 닫기", en: "Close popup" },
   },
 
   // ── News & Events Section ───────────────────────────────────────
@@ -441,6 +528,28 @@ export const translations = {
     sol6: { ko: "파이낸스 - 투자", en: "Finance - Investment" },
     sol7: { ko: "파이낸스 - 지분 투자", en: "Finance - Equity" },
     sol8: { ko: "릴스마켓 캠페인", en: "Reels Market Campaign" },
+    solVoucher: { ko: "수출바우처 상담", en: "Export Voucher Consultation" },
+    voucherGroupTitle: {
+      ko: "수출바우처 정보 (선택)",
+      en: "Export Voucher details (optional)",
+    },
+    voucherGroupHint: {
+      ko: "아는 만큼만 적어주세요. 적용 범위와 일정은 확인 후 안내드립니다.",
+      en: "Fill in only what you know. We'll confirm scope and schedule.",
+    },
+    voucherProgram: { ko: "사업명 / 발급기관", en: "Program / Issuing agency" },
+    voucherProgramPlaceholder: {
+      ko: "예: 수출바우처 사업명, 발급기관",
+      en: "e.g. program name, issuing agency",
+    },
+    voucherProgramUnknown: { ko: "확인 필요", en: "Not sure yet" },
+    voucherBudget: { ko: "잔여 예산", en: "Remaining budget" },
+    voucherBudgetPlaceholder: { ko: "예: 약 2,000만원", en: "e.g. approx. KRW 20M" },
+    voucherDeadline: { ko: "사용기한", en: "Usage deadline" },
+    voucherDeadlinePlaceholder: { ko: "예: 2026-12-31", en: "e.g. 2026-12-31" },
+    voucherCountries: { ko: "희망 국가", en: "Target countries" },
+    voucherCountriesPlaceholder: { ko: "예: 미국, 일본", en: "e.g. US, Japan" },
+    voucherServices: { ko: "희망 서비스", en: "Services of interest" },
     sending: { ko: "전송 중...", en: "Sending..." },
     meetingCta: { ko: "Zoom 25분 상담 예약하기 →", en: "Book a 25-min Zoom Call →" },
     successTitle: { ko: "문의가 접수되었습니다", en: "Inquiry Received" },

@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 import { useLang } from "@/contexts/LangContext";
 import { t } from "@/lib/i18n";
+import ExportVoucherBanner from "@/components/ExportVoucherBanner";
 
 export default function Navbar() {
   const { lang, setLang } = useLang();
@@ -14,6 +15,7 @@ export default function Navbar() {
     { labelKey: "news", href: "#news" },
     { labelKey: "solutions", href: "#solutions" },
     { labelKey: "tiktok", href: "#tiktokshop", highlight: true },
+    { labelKey: "voucher", href: "#export-voucher", voucher: true },
     { labelKey: "partners", href: "#results" },
     { labelKey: "channels", href: "#channels" },
     { labelKey: "contact", href: "#contact" },
@@ -51,6 +53,8 @@ export default function Navbar() {
         boxShadow: scrolled ? "0 4px 30px rgba(0,0,0,0.5)" : "none",
       }}
     >
+      {/* 수출바우처 띠배너 — 내비와 같은 고정 영역에 두어 함께 붙어 다닌다 */}
+      <ExportVoucherBanner />
       <div className="container flex items-center justify-between h-16 md:h-20">
         {/* Logo */}
         <a
@@ -82,17 +86,35 @@ export default function Navbar() {
         </a>
 
         {/* Desktop Nav */}
-        <div className="hidden md:flex items-center gap-1">
+        <div className="hidden lg:flex items-center gap-1">
           {navLinks.map((link) => {
             const id = link.href.slice(1);
             const isActive = activeSection === id;
             const isHighlight = (link as any).highlight;
+            const isVoucher = (link as any).voucher;
             const label = t("nav", link.labelKey, lang);
+            if (isVoucher) {
+              return (
+                <button
+                  key={link.href}
+                  onClick={() => handleNavClick(link.href)}
+                  aria-current={isActive ? "location" : undefined}
+                  className="voucher-focus relative mx-0.5 xl:mx-1 px-2.5 xl:px-3.5 py-1.5 text-[13px] xl:text-sm font-bold rounded-full transition-all duration-200 whitespace-nowrap"
+                  style={{
+                    color: "var(--voucher-lime)",
+                    background: isActive ? "rgba(124,58,237,0.45)" : "rgba(124,58,237,0.25)",
+                    border: "1px solid rgba(220,251,122,0.25)",
+                  }}
+                >
+                  {label}
+                </button>
+              );
+            }
             return (
               <button
                 key={link.href}
                 onClick={() => handleNavClick(link.href)}
-                className="relative px-4 py-2 text-sm font-medium transition-all duration-200 flex items-center gap-1.5"
+                className="relative px-2 lg:px-2.5 xl:px-4 py-2 text-[13px] xl:text-sm font-medium whitespace-nowrap transition-all duration-200 flex items-center gap-1.5"
                 style={{
                   color: isHighlight
                     ? isActive ? "#69C9D0" : "rgba(105,201,208,0.75)"
@@ -117,7 +139,7 @@ export default function Navbar() {
         </div>
 
         {/* CTA + Lang Toggle */}
-        <div className="hidden md:flex items-center gap-3">
+        <div className="hidden lg:flex items-center gap-2 xl:gap-3">
           {/* Language Toggle */}
           <div
             className="flex items-center text-xs font-bold rounded-full overflow-hidden"
@@ -146,7 +168,7 @@ export default function Navbar() {
           </div>
           <button
             onClick={() => handleNavClick("#contact")}
-            className="btn-cosmic-primary text-sm px-5 py-2.5"
+            className="btn-cosmic-primary text-[13px] xl:text-sm px-4 xl:px-5 py-2.5 whitespace-nowrap"
           >
             {t("nav", "cta", lang)}
           </button>
@@ -154,8 +176,10 @@ export default function Navbar() {
 
         {/* Mobile Toggle */}
         <button
-          className="md:hidden text-white/70 hover:text-white p-2"
+          className="lg:hidden text-white/70 hover:text-white p-2"
           onClick={() => setMobileOpen(!mobileOpen)}
+          aria-label={mobileOpen ? "메뉴 닫기" : "메뉴 열기"}
+          aria-expanded={mobileOpen}
         >
           {mobileOpen ? <X size={22} /> : <Menu size={22} />}
         </button>
@@ -164,15 +188,16 @@ export default function Navbar() {
       {/* Mobile Menu */}
       {mobileOpen && (
         <div
-          className="md:hidden"
+          className="lg:hidden"
           style={{ background: "rgba(3,3,10,0.97)", borderTop: "1px solid rgba(124,58,237,0.15)", backdropFilter: "blur(20px)" }}
         >
-          <div className="container py-4 flex flex-col gap-1">
+          <div className="container py-4 flex flex-col gap-1 max-h-[calc(100dvh-8rem)] overflow-y-auto">
             {navLinks.map((link) => (
               <button
                 key={link.href}
                 onClick={() => handleNavClick(link.href)}
                 className="text-left px-4 py-3 text-sm font-medium text-white/70 hover:text-white hover:bg-white/5 transition-colors"
+                style={(link as any).voucher ? { color: "var(--voucher-lime)", fontWeight: 700 } : undefined}
               >
                 {t("nav", link.labelKey, lang)}
               </button>

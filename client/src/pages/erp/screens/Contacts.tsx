@@ -17,6 +17,7 @@ const SOLUTION_LABELS: Record<string, string> = {
   "finance-invest": "파이낸스 - 투자",
   "finance-equity": "파이낸스 - 지분 투자",
   "reels-market": "릴스마켓 캠페인",
+  "export-voucher": "수출바우처 상담",
 };
 
 const DATE_FORMAT = new Intl.DateTimeFormat("ko-KR", {

@@ -123,7 +123,7 @@ export default function HeroSection() {
       />
 
       {/* Content */}
-      <div className="container relative z-10 pt-28 pb-20">
+      <div className="container relative z-10 pt-40 md:pt-44 pb-20">
         <div className="max-w-4xl">
           {/* Badges */}
           <div className={`flex items-center gap-3 mb-6 flex-wrap transition-all duration-700 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>

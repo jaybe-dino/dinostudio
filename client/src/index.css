@@ -50,6 +50,9 @@
   --cosmos-crimson: #990000;
   --cosmos-crimson-bright: #cc0000;
   --cosmos-gold: #f59e0b;
+  /* 수출바우처 캠페인 강조(연두) — 상담 CTA·12월 메시지에만 쓴다 */
+  --voucher-lime: #dcfb7a;
+  --voucher-ink: #0a0a18;
   --cosmos-star: rgba(255,255,255,0.9);
   --cosmos-glow-violet: rgba(124,58,237,0.4);
   --cosmos-glow-cyan: rgba(6,182,212,0.3);
@@ -83,6 +86,10 @@
   }
   html {
     scroll-behavior: smooth;
+  }
+  /* 고정 헤더(띠배너 + 내비) 아래로 앵커 제목이 가려지지 않게 */
+  section[id] {
+    scroll-margin-top: 7rem;
   }
   body {
     background-color: var(--cosmos-void);
@@ -230,6 +237,25 @@
   border-color: rgba(6,182,212,0.5);
   color: #06b6d4;
   box-shadow: 0 0 20px rgba(6,182,212,0.2);
+}
+
+/* 수출바우처 상담 CTA — 연두 강조 버튼 */
+.btn-voucher {
+  background: var(--voucher-lime);
+  color: var(--voucher-ink);
+  font-weight: 800;
+  border-radius: 0.5rem;
+  transition: box-shadow 0.25s ease, transform 0.25s ease, background 0.25s ease;
+}
+.btn-voucher:hover {
+  background: #e7ff9a;
+  box-shadow: 0 0 28px rgba(220,251,122,0.35);
+  transform: translateY(-1px);
+}
+.btn-voucher:focus-visible,
+.voucher-focus:focus-visible {
+  outline: 2px solid var(--voucher-lime);
+  outline-offset: 3px;
 }
 
 .btn-crimson {
